@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0E17" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Vocalia: karaoke, bar y lounge en Chiclayo. Tragos, piqueos, salas VIP, eventos y reservas por WhatsApp." />
+  <meta property="og:title" content="Vocalia — Karaoke • Bar & Lounge" />
+  <meta property="og:description" content="Libera el cantor que llevas dentro." />
+  <meta property="og:type" content="website" />
+  <title>Vocalia — Karaoke • Bar & Lounge</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0B0E17;
+      --bg-card: #131826;
+      --bg-card-hover: #192033;
+      --pink: #FF2E93;
+      --purple: #7B2FF7;
+      --cyan: #00D2FF;
+      --text-main: #FFFFFF;
+      --text-muted: #9BA6BF;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-gradient-bg {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+    }
+
+    .brand-gradient-full {
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(255, 46, 147, 0.32);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(123, 47, 247, 0.55);
+    }
+
+    .btn-outline-cyan {
+      border: 1.5px solid var(--cyan);
+      color: #FFFFFF;
+      background: rgba(0, 210, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+    .btn-outline-cyan:hover {
+      background: rgba(0, 210, 255, 0.2);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .neon-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(123, 47, 247, 0.28);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .neon-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: rgba(0, 210, 255, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(123, 47, 247, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .hero-pill {
+      background: rgba(11, 14, 23, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid transparent;
+      background-image: linear-gradient(rgba(11, 14, 23, 0.85), rgba(11, 14, 23, 0.85)),
+                        linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 0 28px rgba(123, 47, 247, 0.35);
+    }
+
+    .subscribe-box {
+      background: linear-gradient(135deg, rgba(123, 47, 247, 0.14), rgba(255, 46, 147, 0.08));
+      border: 1.5px dashed rgba(123, 47, 247, 0.65);
+    }
+
+    .nav-link {
+      position: relative;
+      color: #D5DCF0;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #FFFFFF;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: #181F33;
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .input-dark {
+      background: #0B0E17;
+      border: 1px solid rgba(155, 166, 191, 0.28);
+      color: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.16);
+    }
+    .input-dark::placeholder {
+      color: #7D88A3;
+    }
+
+    .modal-backdrop {
+      background: rgba(5, 7, 13, 0.84);
+      backdrop-filter: blur(6px);
+    }
+
+    /* ===== PULIDO VISUAL v2 ===== */
+    :root { --font-display: 'Sora', 'Inter', system-ui, sans-serif; --text-muted: #A9B4CC; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+    body {
+      -webkit-font-smoothing: antialiased; line-height: 1.6; -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(900px 520px at 10% -4%, rgba(123,47,247,.22), transparent 60%),
+        radial-gradient(800px 480px at 96% 6%, rgba(255,46,147,.14), transparent 60%),
+        radial-gradient(900px 600px at 50% 104%, rgba(0,210,255,.10), transparent 60%);
+    }
+    @media (min-width: 768px) { body { background-attachment: fixed; } }
+    ::selection { background: rgba(255,46,147,.45); }
+    * { scrollbar-color: #2B3454 transparent; }
+
+    /* Tipografía */
+    h1, h2, h3, .font-extrabold, .brand-gradient-text { font-family: var(--font-display); }
+    h2, h3 { letter-spacing: -.015em; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 10vw, 4.25rem) !important; letter-spacing: .14em !important; font-weight: 800; line-height: 1.05; }
+    .page-view h2 { font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.15; }
+    .hero-pill + p {
+      font-family: var(--font-display); font-weight: 600; color: #fff;
+      font-size: clamp(1.2rem, 4.6vw, 1.75rem) !important; line-height: 1.3; text-wrap: balance;
+    }
+    p { text-wrap: pretty; }
+    .text-\[10px\] { font-size: 11px !important; }
+    .text-\[11px\] { font-size: 12px !important; }
+    article p.text-xs { font-size: .8125rem !important; line-height: 1.55; }
+    .brand-gradient-text { display: inline-block; background-clip: text; }
+
+    /* Color y superficies */
+    .text-\[\#9BA6BF\] { color: var(--text-muted) !important; }
+    .neon-card {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0) 40%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 24px rgba(0,0,0,.25);
+    }
+    header.sticky { background: rgba(11,14,23,.78) !important; backdrop-filter: blur(14px) saturate(1.4); padding-top: env(safe-area-inset-top); }
+    .btn-primary, .btn-outline-cyan { min-height: 44px; letter-spacing: .01em; touch-action: manipulation; }
+    .btn-primary { box-shadow: 0 6px 20px rgba(255,46,147,.28); }
+    @media (hover: none) { .neon-card:hover, .btn-primary:hover, .btn-outline-cyan:hover { transform: none; } }
+
+    /* Formularios (16px evita el zoom automático en iPhone) */
+    .input-dark { font-size: 16px !important; min-height: 48px; border-radius: 14px !important; color-scheme: dark; }
+    textarea.input-dark { min-height: 96px; resize: vertical; }
+    select.input-dark {
+      appearance: none; -webkit-appearance: none; padding-right: 2.5rem !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239BA6BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+
+    /* Accesibilidad */
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Carta */
+    [data-dec], [data-inc] { width: 36px !important; height: 36px !important; font-size: 1.15rem; }
+    article h3 { font-size: 1.05rem; }
+    #closeOrderModal, #closeLightbox { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+    #closeOrderModal { top: .5rem; right: .5rem; }
+    #mobileMenu button { min-height: 48px; font-size: 1rem !important; }
+
+    /* Móvil */
+    @media (max-width: 640px) {
+      #view-inicio > div:first-child { min-height: min(78svh, 560px); }
+      .page-view .py-12 { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .hero-pill { font-size: .8rem !important; padding: .7rem 1rem !important; line-height: 1.3; text-align: center; }
+      .hero-pill ~ div { width: 100%; }
+      .hero-pill ~ div > button { flex: 1 1 100%; justify-content: center; }
+      .tracking-\[0\.28em\], .tracking-\[0\.22em\] { letter-spacing: .16em !important; }
+      div:has(> .menu-filter) {
+        flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important;
+        scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; padding-bottom: .25rem;
+      }
+      .menu-filter { white-space: nowrap; flex: 0 0 auto; min-height: 44px; }
+      .toast-container { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .toast { width: 100%; }
+      #orderModal { align-items: flex-end; padding: 0; }
+      #orderModal > div { max-width: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+      footer .flex.items-center.gap-4 { flex-wrap: wrap; justify-content: center; }
+      footer { padding-bottom: env(safe-area-inset-bottom); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra de navegación superior (Sin enlace Contacto, tal como se acordó en el boceto) -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0B0E17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-nav="inicio" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-[#FF2E93]/50 shadow-[0_0_14px_rgba(255,46,147,0.3)] shrink-0">
+          <img decoding="async" src="assets/img/fb21eecedd.jpg" alt="Logo Vocalia" class="w-full h-full object-cover scale-150" />
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold tracking-tight text-lg text-white group-hover:text-[#00D2FF] transition-colors">Vocalia</div>
+          <div class="text-[10px] tracking-[0.2em] text-[#9BA6BF] uppercase hidden sm:block">Karaoke • Bar & Lounge</div>
+        </div>
+      </button>
+
+      <!-- Menú escritorio -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <button type="button" data-nav="inicio" class="nav-link active">Inicio</button>
+        <button type="button" data-nav="nosotros" class="nav-link">Nosotros</button>
+        <button type="button" data-nav="menu" class="nav-link">Menú</button>
+        <button type="button" data-nav="servicios" class="nav-link">Servicios</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="openOrderBtn" class="hidden relative items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-[#00D2FF]"></i>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="orderCountBadge" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF2E93] text-white">0</span>
+        </button>
+
+        <button type="button" data-nav="reservar" class="btn-outline-cyan px-4 py-2 rounded-lg text-sm font-semibold">
+          Reservar
+        </button>
+
+        <button type="button" id="mobileMenuBtn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0D111D] px-4 py-3 space-y-2">
+      <button type="button" data-nav="inicio" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Inicio</button>
+      <button type="button" data-nav="nosotros" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Nosotros</button>
+      <button type="button" data-nav="menu" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Menú</button>
+      <button type="button" data-nav="servicios" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Servicios</button>
+      <button type="button" data-nav="reservar" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#00D2FF] hover:bg-white/5">Reservar ahora</button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== PÁGINA 1: INICIO ==================== -->
+    <section id="view-inicio" class="page-view active">
+      <!-- Portada / Hero con fondo de personas festejando y horario centrado -->
+      <div class="relative min-h-[440px] sm:min-h-[520px] flex items-center justify-center overflow-hidden">
+        <img decoding="async" src="assets/img/ff4b19010f.jpg" alt="Grupo de amigos festejando en Vocalia Karaoke" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0B0E17]/75 via-[#0B0E17]/65 to-[#0B0E17]"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center py-16">
+          <div class="hero-pill inline-flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-full text-sm sm:text-base font-bold text-white mb-6">
+            <i data-lucide="clock" class="w-5 h-5 text-[#00D2FF]"></i>
+            <span>HORARIO: Lun - Dom 6:00 pm - 3:00 am</span>
+          </div>
+
+          <p class="text-base sm:text-xl font-medium text-[#E2E8F5] tracking-wide mb-8 max-w-xl mx-auto">
+            “Libera el cantor que llevas dentro”
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button type="button" data-nav="reservar" class="btn-primary px-7 py-3 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              Reservar ahora
+            </button>
+            <button type="button" data-nav="menu" class="btn-outline-cyan px-7 py-3 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+              Ver carta
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nombre del Karaoke + 2 Fotos del local -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center mb-10">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-widest text-white">VOCALIA</h1>
+          <p class="text-xs sm:text-sm tracking-[0.28em] text-[#9BA6BF] uppercase mt-2">Karaoke • Bar & Lounge</p>
+          <div class="h-1 w-28 mx-auto mt-4 rounded-full brand-gradient-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <figure class="neon-card rounded-2xl overflow-hidden group cursor-pointer" data-lightbox="assets/img/7f77d7e4ae.jpg" data-caption="Dúos y brindis en nuestras salas lounge">
+            <div class="aspect-video overflow-hidden">
+              <img decoding="async" src="assets/img/7f77d7e4ae.jpg" alt="Pareja festejando en Vocalia Karaoke" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <figcaption class="px-5 py-3.5 flex items-center justify-between text-sm">
+              <span class="font-semibold text-white">Ambiente para parejas y amigos</span>
+              <span class="text-xs text-[#00D2FF] font-medium">Ver foto</span>
+            </figcaption>
+          </figure>
+
+          <figure class="neon-card rounded-2xl overflow-hidden group cursor-pointer" data-lightbox="assets/img/8188ae6c3a.jpg" data-caption="Canta desde tu mesa como en casa">
+            <div class="aspect-video overflow-hidden">
+              <img decoding="async" src="assets/img/8188ae6c3a.jpg" alt="Joven cantando sentado en Vocalia Karaoke" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <figcaption class="px-5 py-3.5 flex items-center justify-between text-sm">
+              <span class="font-semibold text-white">Libertad para cantar desde tu mesa</span>
+              <span class="text-xs text-[#FF2E93] font-medium">Ver foto</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Bloque visual destacado con Logo Animado y Foto real del local -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <div class="neon-card rounded-2xl overflow-hidden p-4 flex flex-col justify-between">
+            <div class="aspect-video rounded-xl overflow-hidden bg-black">
+              <img id="homeLogoVideo" src="assets/img/e0533a3ef2.webp" alt="Logo animado de Vocalia" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-3.5 flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-white">Identidad Vocalia</span>
+              <button type="button" data-nav="nosotros" class="text-xs font-semibold text-[#00D2FF] hover:underline">Conoce nuestra historia →</button>
+            </div>
+          </div>
+
+          <div class="neon-card rounded-2xl overflow-hidden p-4 flex flex-col justify-between cursor-pointer group" data-lightbox="assets/img/ffda32abfa.jpg" data-caption="Nuestra sala principal con pantalla gigante y luces neón">
+            <div class="aspect-video rounded-xl overflow-hidden">
+              <img decoding="async" src="assets/img/ffda32abfa.jpg" alt="Interior real de Vocalia Karaoke" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="pt-3.5 flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-white">Nuestra sala principal</span>
+              <span class="text-xs font-semibold text-[#FF2E93]">Ampliar vista</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suscríbete para más beneficios (Nombre, WhatsApp y Correo) -->
+        <div class="subscribe-box rounded-2xl p-6 sm:p-8 text-center">
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-wide text-white uppercase">
+            Suscríbete para más beneficios
+          </h2>
+          <p class="text-sm text-[#D5DCF0] mt-2 mb-6 max-w-2xl mx-auto">
+            Recibe promociones, invitaciones a eventos y <span class="text-[#00D2FF] font-semibold">10% dcto. en tu primera reserva</span>.
+          </p>
+
+          <form id="subscribeForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-5xl mx-auto">
+            <input type="text" id="subName" required placeholder="Nombre" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+            <input type="tel" id="subWhatsapp" required placeholder="WhatsApp (+51 999 888 777)" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+            <input type="email" id="subEmail" required placeholder="Correo electrónico" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+            <button type="submit" class="btn-primary rounded-xl px-5 py-3 text-sm font-bold w-full inline-flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Suscribirme
+            </button>
+          </form>
+
+          <div id="subscribeResult" class="hidden mt-5 inline-flex flex-wrap items-center justify-center gap-2 bg-[#0B0E17]/80 border border-[#00D2FF]/50 rounded-xl px-5 py-3 text-sm text-white"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 2: NOSOTROS ==================== -->
+    <section id="view-nosotros" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center mb-12">
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#00D2FF]">Nuestra Historia</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Sobre Vocalia</h2>
+          <p class="text-[#9BA6BF] mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            “Libera el cantor que llevas dentro”
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-14">
+          <div class="neon-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FF2E93]/15 border border-[#FF2E93]/40 text-[#FF7AB8]">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              3 años creando momentos inolvidables
+            </div>
+            <p class="text-[#E2E8F5] leading-relaxed text-sm sm:text-base">
+              Hace tres años nació <strong class="text-white">Vocalia</strong> con una idea simple: crear un espacio donde cualquiera pueda agarrar el micrófono con total libertad, sin importar si afina como estrella o si solo canta por pura diversión.
+            </p>
+            <p class="text-[#C6CFE4] leading-relaxed text-sm sm:text-base">
+              Desde entonces, nos hemos convertido en el punto de encuentro para quienes buscan desconectarse y relajarse un fin de semana con buenos tragos y piqueos, así como para grupos y empresas que eligen nuestras salas para celebrar cumpleaños, aniversarios y eventos especiales. En Vocalia no importa la nota perfecta: lo que cuenta son las risas, los aplausos y los momentos que se quedan contigo.
+            </p>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-6">
+              <div>
+                <div class="text-2xl font-extrabold brand-gradient-text">+3 años</div>
+                <div class="text-xs text-[#9BA6BF]">De música y diversión</div>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold brand-gradient-text">Lun – Dom</div>
+                <div class="text-xs text-[#9BA6BF]">6:00 pm a 3:00 am</div>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold brand-gradient-text">100%</div>
+                <div class="text-xs text-[#9BA6BF]">Ambiente libre y acogedor</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="neon-card rounded-2xl overflow-hidden p-3">
+              <img src="assets/img/b48eebd99e.webp" alt="Video animado de Vocalia" class="w-full aspect-video rounded-xl bg-black object-cover" />
+            </div>
+            <div class="neon-card rounded-2xl overflow-hidden cursor-pointer" data-lightbox="assets/img/ffda32abfa.jpg" data-caption="Sala principal de Vocalia Karaoke • Bar & Lounge">
+              <img decoding="async" src="assets/img/ffda32abfa.jpg" alt="Interior del local Vocalia" class="w-full h-56 object-cover" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Identidad Visual / Aplicaciones de marca -->
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-extrabold text-white">Nuestra Identidad Visual</h3>
+          <p class="text-sm text-[#9BA6BF] mt-1">Cada detalle del local lleva el sello de Vocalia</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div class="neon-card rounded-xl overflow-hidden cursor-pointer" data-lightbox="assets/img/2fb87d583d.jpg" data-caption="Micrófono inalámbrico personalizado Vocalia">
+            <img decoding="async" src="assets/img/2fb87d583d.jpg" alt="Micrófono Vocalia" class="w-full aspect-square object-cover" />
+            <div class="p-3 text-xs font-semibold text-center text-white">Micrófono</div>
+          </div>
+          <div class="neon-card rounded-xl overflow-hidden cursor-pointer" data-lightbox="assets/img/f076c41ea7.jpg" data-caption="Polo oficial para meseros">
+            <img decoding="async" src="assets/img/f076c41ea7.jpg" alt="Polo Vocalia" class="w-full aspect-square object-cover" />
+            <div class="p-3 text-xs font-semibold text-center text-white">Polos</div>
+          </div>
+          <div class="neon-card rounded-xl overflow-hidden cursor-pointer" data-lightbox="assets/img/4d9539c701.jpg" data-caption="Vasos de cóctel con logo Vocalia">
+            <img decoding="async" src="assets/img/4d9539c701.jpg" alt="Vasos Vocalia" class="w-full aspect-square object-cover" />
+            <div class="p-3 text-xs font-semibold text-center text-white">Vasos</div>
+          </div>
+          <div class="neon-card rounded-xl overflow-hidden cursor-pointer" data-lightbox="assets/img/950e99c566.jpg" data-caption="Toque blanche bordado para cocina">
+            <img decoding="async" src="assets/img/950e99c566.jpg" alt="Toque blanche Vocalia" class="w-full aspect-square object-cover" />
+            <div class="p-3 text-xs font-semibold text-center text-white">Toque Blanche</div>
+          </div>
+          <div class="neon-card rounded-xl overflow-hidden cursor-pointer col-span-2 md:col-span-1" data-lightbox="assets/img/9e9c9a37aa.jpg" data-caption="Mandiles negros personalizados Vocalia">
+            <img decoding="async" src="assets/img/9e9c9a37aa.jpg" alt="Mandil Vocalia" class="w-full aspect-square object-cover" />
+            <div class="p-3 text-xs font-semibold text-center text-white">Mandiles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 3: MENÚ ==================== -->
+    <section id="view-menu" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center mb-10">
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#FF2E93]">Carta Oficial</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Tragos y Piqueos</h2>
+          <p class="text-sm text-[#9BA6BF] mt-2 max-w-xl mx-auto">
+            Arma tu lista de favoritos y envíala directo por WhatsApp para tenerla lista al llegar.
+          </p>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+          <button type="button" data-filter="todos" class="menu-filter active px-5 py-2 rounded-full text-sm font-semibold btn-primary">Todos</button>
+          <button type="button" data-filter="tragos" class="menu-filter px-5 py-2 rounded-full text-sm font-semibold bg-[#131826] border border-white/15 text-[#D5DCF0] hover:border-[#00D2FF]">Tragos y Cócteles</button>
+          <button type="button" data-filter="piqueos" class="menu-filter px-5 py-2 rounded-full text-sm font-semibold bg-[#131826] border border-white/15 text-[#D5DCF0] hover:border-[#00D2FF]">Piqueos</button>
+          <button type="button" data-filter="compartir" class="menu-filter px-5 py-2 rounded-full text-sm font-semibold bg-[#131826] border border-white/15 text-[#D5DCF0] hover:border-[#00D2FF]">Para Compartir</button>
+        </div>
+
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 4: SERVICIOS ==================== -->
+    <section id="view-servicios" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center mb-12">
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#00D2FF]">Experiencias Vocalia</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Nuestros Servicios</h2>
+          <p class="text-sm text-[#9BA6BF] mt-2 max-w-xl mx-auto">
+            Elige el formato ideal para tu noche, celebración o integración empresarial.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 1. Alquiler de salas VIP -->
+          <div class="neon-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-[#FF2E93]/15 border border-[#FF2E93]/40 flex items-center justify-center text-[#FF2E93]">
+                  <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold brand-gradient-bg text-white">Desde S/ 500</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Alquiler de salas VIP</h3>
+              <p class="text-sm text-[#9BA6BF] mt-2 leading-relaxed">
+                Ambientes privados con aislamiento acústico, pantalla gigante, sonido independiente y atención dedicada para que tu grupo cante con total comodidad.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-[#D5DCF0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Capacidad de 8 a 18 personas</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> 3 micrófonos inalámbricos Vocalia</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Iluminación ambiental personalizada</li>
+              </ul>
+            </div>
+            <button type="button" data-reserve-service="Alquiler de salas VIP" class="btn-primary mt-6 w-full py-2.5 rounded-xl text-sm font-semibold">
+              Reservar sala VIP
+            </button>
+          </div>
+
+          <!-- 2. Eventos -->
+          <div class="neon-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-[#00D2FF]/15 border border-[#00D2FF]/40 flex items-center justify-center text-[#00D2FF]">
+                  <i data-lucide="party-popper" class="w-6 h-6"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#00D2FF]/20 border border-[#00D2FF]/50 text-[#66E5FF]">Cotización</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Eventos</h3>
+              <p class="text-sm text-[#9BA6BF] mt-2 leading-relaxed">
+                Cumpleaños, aniversarios, despedidas o noches temáticas. Nos encargamos de la ambientación, coordinación de música, brindis y piqueos a medida.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-[#D5DCF0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Decoración temática opcional</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Playlist y pantalla con dedicatorias</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Servicio de mozos y bar dedicado</li>
+              </ul>
+            </div>
+            <button type="button" data-reserve-service="Eventos" class="btn-outline-cyan mt-6 w-full py-2.5 rounded-xl text-sm font-semibold">
+              Cotizar evento
+            </button>
+          </div>
+
+          <!-- 3. Paquetes corporativos -->
+          <div class="neon-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-[#7B2FF7]/20 border border-[#7B2FF7]/50 flex items-center justify-center text-[#A97BFF]">
+                  <i data-lucide="briefcase" class="w-6 h-6"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#7B2FF7]/25 border border-[#7B2FF7]/50 text-[#D4BDFF]">After office</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Paquetes corporativos</h3>
+              <p class="text-sm text-[#9BA6BF] mt-2 leading-relaxed">
+                Integraciones, cierres de mes, despedidas de equipo o lanzamientos de marca en un ambiente distendido con combos de bebidas y piqueos.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-[#D5DCF0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Emitimos factura y boleta</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Dinámicas de karaoke por equipos</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Horarios especiales para empresas</li>
+              </ul>
+            </div>
+            <button type="button" data-reserve-service="Paquetes corporativos" class="btn-outline-cyan mt-6 w-full py-2.5 rounded-xl text-sm font-semibold">
+              Solicitar paquete
+            </button>
+          </div>
+
+          <!-- 4. Barra libre por horas -->
+          <div class="neon-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-[#FF2E93]/15 border border-[#FF2E93]/40 flex items-center justify-center text-[#FF2E93]">
+                  <i data-lucide="wine" class="w-6 h-6"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold brand-gradient-bg text-white">Open bar</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Barra libre por horas</h3>
+              <p class="text-sm text-[#9BA6BF] mt-2 leading-relaxed">
+                La opción favorita para celebraciones grandes: paga un monto fijo por persona y disfruta de cócteles seleccionados, tragos clásicos y bebidas sin límite durante el tiempo reservado.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-[#D5DCF0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Paquetes de 2, 3 o 4 horas</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Cócteles de la casa y clásicos</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#00D2FF]"></i> Opciones sin alcohol incluidas</li>
+              </ul>
+            </div>
+            <button type="button" data-reserve-service="Barra libre por horas" class="btn-primary mt-6 w-full py-2.5 rounded-xl text-sm font-semibold">
+              Reservar open bar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 5: RESERVAR ==================== -->
+    <section id="view-reservar" class="page-view">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center mb-10">
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#00D2FF]">Reserva Fácil</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Reserva tu espacio</h2>
+          <p class="text-sm text-[#9BA6BF] mt-2">
+            Completa tus datos y te confirmamos al instante por WhatsApp.
+          </p>
+        </div>
+
+        <div class="neon-card rounded-2xl p-6 sm:p-8">
+          <form id="reservationForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resName">Nombre completo</label>
+                <input type="text" id="resName" required placeholder="Ej. Andrea Torres" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resPhone">WhatsApp</label>
+                <input type="tel" id="resPhone" required placeholder="+51 999 888 777" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resEmail">Correo electrónico</label>
+                <input type="email" id="resEmail" required placeholder="correo@ejemplo.com" class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resService">Servicio</label>
+                <select id="resService" class="input-dark rounded-xl px-4 py-3 text-sm w-full">
+                  <option value="Mesa en salón principal">Mesa en salón principal</option>
+                  <option value="Alquiler de salas VIP">Alquiler de salas VIP (Desde S/ 500)</option>
+                  <option value="Eventos">Eventos / Cumpleaños (Cotización)</option>
+                  <option value="Paquetes corporativos">Paquetes corporativos (After office)</option>
+                  <option value="Barra libre por horas">Barra libre por horas (Open bar)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resDate">Fecha</label>
+                <input type="date" id="resDate" required class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resTime">Hora</label>
+                <select id="resTime" class="input-dark rounded-xl px-4 py-3 text-sm w-full">
+                  <option>6:30 pm</option>
+                  <option>7:30 pm</option>
+                  <option selected>8:30 pm</option>
+                  <option>9:30 pm</option>
+                  <option>10:30 pm</option>
+                  <option>11:30 pm</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resGuests">Personas</label>
+                <input type="number" id="resGuests" min="1" max="60" value="6" required class="input-dark rounded-xl px-4 py-3 text-sm w-full" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="resNotes">Notas o canción infaltable (opcional)</label>
+              <textarea id="resNotes" rows="3" placeholder="Ej. Celebramos un cumpleaños, queremos mesa cerca al escenario..." class="input-dark rounded-xl px-4 py-3 text-sm w-full"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5"></i>
+              Confirmar solicitud de reserva
+            </button>
+          </form>
+
+          <div id="reservationSuccess" class="hidden mt-6 p-5 rounded-xl bg-[#0B0E17] border border-[#00D2FF]/50 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SECCIÓN DE CONTACTO Y PIE DE PÁGINA ==================== -->
+  <footer id="contacto" class="border-t border-white/10 bg-[#080A11] mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-extrabold tracking-wide text-white uppercase">Contacto</h2>
+        <div class="h-0.5 w-16 mx-auto mt-2 rounded-full brand-gradient-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4 text-sm">
+          <div class="flex items-center gap-3 text-[#E2E8F5]">
+            <span class="w-9 h-9 rounded-lg bg-[#FF2E93]/15 border border-[#FF2E93]/30 flex items-center justify-center text-[#FF2E93] shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </span>
+            <span><strong class="text-white">Dirección:</strong> Av. Principal 123, Chiclayo</span>
+          </div>
+
+          <div class="flex items-center gap-3 text-[#E2E8F5]">
+            <span class="w-9 h-9 rounded-lg bg-[#7B2FF7]/20 border border-[#7B2FF7]/40 flex items-center justify-center text-[#A97BFF] shrink-0">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </span>
+            <span><strong class="text-white">Teléfono fijo:</strong> (074) 123-456</span>
+          </div>
+
+          <div class="flex items-center gap-3 text-[#E2E8F5]">
+            <span class="w-9 h-9 rounded-lg bg-[#00D2FF]/15 border border-[#00D2FF]/35 flex items-center justify-center text-[#00D2FF] shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+            <span><strong class="text-white">Correo:</strong> hola@vocalia.pe</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-[#E2E8F5]">
+            <span class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </span>
+            <span><strong class="text-white">WhatsApp:</strong> +51 999 888 777</span>
+            <a href="https://wa.me/51999888777?text=Hola%20Vocalia%2C%20quiero%20informaci%C3%B3n%20para%20reservar." target="_blank" rel="noopener noreferrer" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta de ubicación -->
+        <div class="neon-card rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[190px] bg-gradient-to-br from-[#131826] to-[#0E1320]">
+          <div class="w-12 h-12 rounded-full bg-[#00D2FF]/15 border border-[#00D2FF]/50 flex items-center justify-center text-[#00D2FF] mb-3 shadow-[0_0_20px_rgba(0,210,255,0.25)]">
+            <i data-lucide="navigation" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Av. Principal 123, Chiclayo</h3>
+          <p class="text-xs text-[#9BA6BF] mt-1 mb-4">Atención de lunes a domingo • 6:00 pm a 3:00 am</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Chiclayo+Peru" target="_blank" rel="noopener noreferrer" class="btn-outline-cyan px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9BA6BF]">
+        <span>© 2026 Vocalia Karaoke • Bar & Lounge — Todos los derechos reservados.</span>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/51999888777" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+          <button type="button" data-nav="inicio" class="hover:text-white transition">Inicio</button>
+          <button type="button" data-nav="menu" class="hover:text-white transition">Menú</button>
+          <button type="button" data-nav="servicios" class="hover:text-white transition">Servicios</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox para ampliar imágenes -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-[#131826] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+      <button type="button" id="closeLightbox" aria-label="Cerrar" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-[#FF2E93] transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div id="lightboxCaption" class="px-5 py-3 text-sm text-[#E2E8F5] text-center"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Resumen de Pedido -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="relative max-w-md w-full bg-[#131826] border border-[#7B2FF7]/50 rounded-2xl p-6 shadow-2xl">
+      <button type="button" id="closeOrderModal" aria-label="Cerrar" class="absolute top-4 right-4 text-[#9BA6BF] hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-bold text-white flex items-center gap-2 mb-4">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#00D2FF]"></i>
+        Tu pre-pedido
+      </h3>
+      <div id="orderItemsList" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+      <div class="border-t border-white/10 mt-4 pt-4 flex items-center justify-between">
+        <span class="text-sm text-[#9BA6BF]">Total estimado</span>
+        <span id="orderTotal" class="text-xl font-extrabold text-white">S/ 0</span>
+      </div>
+      <div class="mt-5 flex gap-2">
+        <button type="button" id="clearOrderBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white">Vaciar</button>
+        <a id="sendOrderWhatsapp" href="https://wa.me/51999888777" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 py-2.5 rounded-xl text-sm font-bold text-center inline-flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Enviar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    const MENU_ITEMS = [
+      // Tragos y cócteles (con tus 3 fotos reales + adicionales)
+      {
+        id: 't1', category: 'tragos', name: 'Caipirinha de Limón', price: 20,
+        desc: 'Refrescante mezcla de limón fresco machacado, hielo y toque cítrico ideal para cantar.',
+        img: 'assets/img/5c65952749.jpg', badge: 'Real de la barra'
+      },
+      {
+        id: 't2', category: 'tragos', name: 'Piña Colada Vocalia', price: 24,
+        desc: 'Cremosa combinación tropical de piña, coco y ron suave, servida bien fría.',
+        img: 'assets/img/489f8fe839.jpg', badge: 'Favorito'
+      },
+      {
+        id: 't3', category: 'tragos', name: 'Laguna Azul Neón', price: 22,
+        desc: 'Vodka, curaçao azul, limón y burbujas cítricas con todo el brillo de nuestra paleta.',
+        img: 'assets/img/941e315c5b.jpg', badge: 'De la casa'
+      },
+      {
+        id: 't4', category: 'tragos', name: 'Pisco Sour Clásico', price: 22,
+        desc: 'Pisco quebranta, zumo de limón, jarabe de goma, clara y gotas de amargo de angostura.',
+        img: 'assets/img/9c51198fb5.jpg', badge: 'Clásico'
+      },
+      {
+        id: 't5', category: 'tragos', name: 'Mojito de Maracuyá', price: 23,
+        desc: 'Ron blanco, hierbabuena fresca, pulpa de maracuyá y toque de soda.',
+        img: 'assets/img/4d9539c701.jpg', badge: 'Refrescante'
+      },
+      {
+        id: 't6', category: 'compartir', name: 'Balde de Cervezas (x6)', price: 58,
+        desc: 'Seis botellas bien heladas para compartir con todo tu grupo mientras eligen canciones.',
+        img: 'assets/img/ad75fde964.jpg', badge: 'Grupo'
+      },
+      // Piqueos (con las 4 fotos generadas + adicionales)
+      {
+        id: 'p1', category: 'piqueos', name: 'Alitas BBQ y Picantes', price: 32,
+        desc: 'Mix crujiente de alitas glaseadas acompañadas de papas fritas, apio y doble salsa.',
+        img: 'assets/img/63b4c286b2.jpg', badge: 'Top ventas'
+      },
+      {
+        id: 'p2', category: 'piqueos', name: 'Tequeños de Queso', price: 25,
+        desc: 'Rellenos de queso derretido, crocantes por fuera y servidos con guacamole fresco.',
+        img: 'assets/img/0addcc0c63.jpg', badge: 'Clásico'
+      },
+      {
+        id: 'p3', category: 'piqueos', name: 'Nachos Supremos', price: 28,
+        desc: 'Totopos con queso cheddar fundido, jalapeños, pico de gallo, guacamole y crema agria.',
+        img: 'assets/img/5201a3a044.jpg', badge: 'Para picar'
+      },
+      {
+        id: 'p4', category: 'compartir', name: 'Tabla Vocalia para Compartir', price: 55,
+        desc: 'Chicharrón de pollo, brochetas a la parrilla, aros de cebolla, papas y tres salsas.',
+        img: 'assets/img/2632db28a7.jpg', badge: '4–6 personas'
+      },
+      {
+        id: 'p5', category: 'piqueos', name: 'Salchipapa Especial', price: 24,
+        desc: 'Papas doradas crocantes, salchicha frankfurter, chorizo y cremas de la casa.',
+        img: 'assets/img/63b4c286b2.jpg', badge: 'Infaltable'
+      },
+      {
+        id: 'p6', category: 'compartir', name: 'Trío de Piqueos Lounge', price: 62,
+        desc: 'Combina alitas, tequeños y nachos en una sola presentación lista para la mesa.',
+        img: 'assets/img/2632db28a7.jpg', badge: 'Combo'
+      }
+    ];
+
+    let currentFilter = 'todos';
+    let order = {};
+
+    try {
+      const saved = localStorage.getItem('vocalia_order');
+      if (saved) order = JSON.parse(saved);
+    } catch (e) { order = {}; }
+
+    function saveOrder() {
+      try { localStorage.setItem('vocalia_order', JSON.stringify(order)); } catch (e) {}
+    }
+
+    function showToast(msg, icon = 'check-circle') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-[#00D2FF] shrink-0"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    function navigateTo(view) {
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+      });
+
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { history.replaceState(null, '', '#' + view); } catch (e) {}
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('[data-reserve-service]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const srv = btn.dataset.reserveService;
+        const select = document.getElementById('resService');
+        if (select) select.value = srv;
+        navigateTo('reservar');
+        showToast(`Servicio seleccionado: ${srv}`, 'sparkles');
+      });
+    });
+
+    // Renderizar menú
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = currentFilter === 'todos'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(i => i.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = order[item.id] || 0;
+        return `
+          <article class="neon-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" data-lightbox="${item.img}" data-caption="${item.name} — S/ ${item.price}">
+              <img loading="lazy" decoding="async" src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0B0E17]/80 border border-[#FF2E93]/60 text-white backdrop-blur-sm">${item.badge}</span>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold brand-gradient-bg text-white shadow-lg">S/ ${item.price}</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 class="font-bold text-white text-lg">${item.name}</h3>
+                <p class="text-xs text-[#9BA6BF] mt-1.5 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                ${qty > 0 ? `
+                  <div class="flex items-center gap-2 bg-[#0B0E17] border border-[#00D2FF]/40 rounded-lg px-2 py-1">
+                    <button type="button" data-dec="${item.id}" class="w-6 h-6 rounded hover:bg-white/10 text-white font-bold">−</button>
+                    <span class="text-sm font-bold text-[#00D2FF] w-5 text-center">${qty}</span>
+                    <button type="button" data-inc="${item.id}" class="w-6 h-6 rounded hover:bg-white/10 text-white font-bold">+</button>
+                  </div>
+                ` : `<span class="text-xs text-[#7D88A3]">Disponible toda la noche</span>`}
+                <button type="button" data-add="${item.id}" class="btn-outline-cyan px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  Agregar
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-add], [data-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.add || btn.dataset.inc;
+          order[id] = (order[id] || 0) + 1;
+          saveOrder();
+          updateOrderUI();
+          renderMenu();
+          const it = MENU_ITEMS.find(x => x.id === id);
+          if (it && btn.dataset.add) showToast(`Agregado: ${it.name}`, 'shopping-bag');
+        });
+      });
+
+      grid.querySelectorAll('[data-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.dec;
+          if (order[id] > 1) order[id]--;
+          else delete order[id];
+          saveOrder();
+          updateOrderUI();
+          renderMenu();
+        });
+      });
+
+      attachLightboxListeners(grid);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.menu-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.menu-filter').forEach(b => {
+          b.className = 'menu-filter px-5 py-2 rounded-full text-sm font-semibold bg-[#131826] border border-white/15 text-[#D5DCF0] hover:border-[#00D2FF]';
+        });
+        btn.className = 'menu-filter active px-5 py-2 rounded-full text-sm font-semibold btn-primary';
+        renderMenu();
+      });
+    });
+
+    function updateOrderUI() {
+      const entries = Object.entries(order).filter(([, q]) => q > 0);
+      const count = entries.reduce((sum, [, q]) => sum + q, 0);
+      const badge = document.getElementById('orderCountBadge');
+      const openBtn = document.getElementById('openOrderBtn');
+      badge.textContent = count;
+      if (count > 0) {
+        openBtn.classList.remove('hidden');
+        openBtn.classList.add('inline-flex');
+      } else {
+        openBtn.classList.add('hidden');
+        openBtn.classList.remove('inline-flex');
+      }
+
+      const listEl = document.getElementById('orderItemsList');
+      let total = 0;
+      let waLines = ['Hola Vocalia, este es mi pre-pedido:'];
+
+      if (entries.length === 0) {
+        listEl.innerHTML = '<p class="text-sm text-[#9BA6BF] text-center py-6">Tu pedido está vacío.</p>';
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const item = MENU_ITEMS.find(x => x.id === id);
+          if (!item) return '';
+          const sub = item.price * qty;
+          total += sub;
+          waLines.push(`- ${qty}x ${item.name} (S/ ${sub})`);
+          return `
+            <div class="flex items-center justify-between gap-3 bg-[#0B0E17] border border-white/10 rounded-xl px-3.5 py-2.5">
+              <div>
+                <div class="text-sm font-semibold text-white">${item.name}</div>
+                <div class="text-xs text-[#9BA6BF]">${qty} × S/ ${item.price}</div>
+              </div>
+              <div class="text-sm font-bold text-[#00D2FF]">S/ ${sub}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('orderTotal').textContent = `S/ ${total}`;
+      waLines.push(`Total estimado: S/ ${total}`);
+      document.getElementById('sendOrderWhatsapp').href =
+        'https://wa.me/51999888777?text=' + encodeURIComponent(waLines.join('\n'));
+    }
+
+    document.getElementById('openOrderBtn').addEventListener('click', () => {
+      updateOrderUI();
+      document.getElementById('orderModal').classList.remove('hidden');
+    });
+    document.getElementById('closeOrderModal').addEventListener('click', () => {
+      document.getElementById('orderModal').classList.add('hidden');
+    });
+    document.getElementById('clearOrderBtn').addEventListener('click', () => {
+      order = {};
+      saveOrder();
+      updateOrderUI();
+      renderMenu();
+      document.getElementById('orderModal').classList.add('hidden');
+      showToast('Pedido vaciado', 'trash-2');
+    });
+
+    // Lightbox
+    function attachLightboxListeners(scope = document) {
+      scope.querySelectorAll('[data-lightbox]').forEach(el => {
+        el.addEventListener('click', () => {
+          document.getElementById('lightboxImg').src = el.dataset.lightbox;
+          document.getElementById('lightboxCaption').textContent = el.dataset.caption || '';
+          document.getElementById('lightboxModal').classList.remove('hidden');
+        });
+      });
+    }
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    });
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') e.currentTarget.classList.add('hidden');
+    });
+
+    // Formulario de suscripción (Nombre, WhatsApp, Correo)
+    document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('subName').value.trim();
+      const wa = document.getElementById('subWhatsapp').value.trim();
+      const email = document.getElementById('subEmail').value.trim();
+      if (!name || !wa || !email) return;
+
+      try {
+        const list = JSON.parse(localStorage.getItem('vocalia_subscribers') || '[]');
+        list.push({ name, whatsapp: wa, email, date: new Date().toISOString() });
+        localStorage.setItem('vocalia_subscribers', JSON.stringify(list));
+      } catch (err) {}
+
+      const res = document.getElementById('subscribeResult');
+      res.innerHTML = `<i data-lucide="party-popper" class="w-4 h-4 text-[#FF2E93]"></i> ¡Gracias, <strong>${name}</strong>! Ya eres parte de Vocalia. Usa el código <span class="px-2 py-0.5 rounded bg-[#7B2FF7]/40 font-mono font-bold text-[#00D2FF]">VOCALIA10</span> para 10% dcto.`;
+      res.classList.remove('hidden');
+      e.target.reset();
+      showToast('Suscripción registrada con éxito', 'sparkles');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Formulario de reservas
+    const dateInput = document.getElementById('resDate');
+    const tomorrow = new Date(Date.now() + 86400000);
+    dateInput.value = tomorrow.toISOString().split('T')[0];
+
+    document.getElementById('reservationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('resName').value.trim();
+      const phone = document.getElementById('resPhone').value.trim();
+      const email = document.getElementById('resEmail').value.trim();
+      const service = document.getElementById('resService').value;
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      const guests = document.getElementById('resGuests').value;
+      const notes = document.getElementById('resNotes').value.trim();
+      const code = 'VOC-' + Math.floor(1000 + Math.random() * 9000);
+
+      const waMsg = `Hola Vocalia, quiero confirmar mi reserva:\nCódigo: ${code}\nNombre: ${name}\nServicio: ${service}\nFecha: ${date} - ${time}\nPersonas: ${guests}\nWhatsApp: ${phone}${notes ? '\nNotas: ' + notes : ''}`;
+      const waUrl = 'https://wa.me/51999888777?text=' + encodeURIComponent(waMsg);
+
+      const box = document.getElementById('reservationSuccess');
+      box.innerHTML = `
+        <div class="flex items-center gap-2 text-[#00D2FF] font-bold">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          ¡Solicitud lista! Código: ${code}
+        </div>
+        <p class="text-xs text-[#C6CFE4]">
+          ${name}, tu solicitud para <strong>${service}</strong> el <strong>${date}</strong> a las <strong>${time}</strong> (${guests} personas) fue registrada. Envíala por WhatsApp para recibir confirmación inmediata.
+        </p>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Confirmar por WhatsApp
+        </a>
+      `;
+      box.classList.remove('hidden');
+      showToast(`Reserva ${code} creada`, 'calendar-check');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Inicialización
+    attachLightboxListeners();
+    renderMenu();
+    updateOrderUI();
+    const initialHash = (window.location.hash || '').replace('#', '');
+    if (['inicio', 'nosotros', 'menu', 'servicios', 'reservar'].includes(initialHash)) {
+      navigateTo(initialHash);
+    }
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
