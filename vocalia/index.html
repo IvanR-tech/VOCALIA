@@ -240,6 +240,8 @@
     #closeOrderModal { top: .5rem; right: .5rem; }
     #mobileMenu button { min-height: 48px; font-size: 1rem !important; }
 
+    .rate-btn { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+
     /* Móvil */
     @media (max-width: 640px) {
       #view-inicio > div:first-child { min-height: min(78svh, 560px); }
@@ -259,6 +261,32 @@
       #orderModal > div { max-width: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
       footer .flex.items-center.gap-4 { flex-wrap: wrap; justify-content: center; }
       footer { padding-bottom: env(safe-area-inset-bottom); }
+    }
+
+    /* ===== PULIDO v3 ===== */
+    h1 { text-shadow: 0 0 32px rgba(255,46,147,.45), 0 0 64px rgba(123,47,247,.35); }
+    span.tracking-\[0\.22em\].uppercase {
+      display: inline-block; padding: .3rem .8rem; border-radius: 999px;
+      border: 1px solid rgba(0,210,255,.3); background: rgba(0,210,255,.08);
+    }
+    .page-view h2::after {
+      content: ""; display: block; width: 56px; height: 3px; margin-top: .65rem; border-radius: 3px;
+      background: linear-gradient(90deg, #FF2E93, #7B2FF7, #00D2FF);
+    }
+    .page-view h2.text-center::after { margin-inline: auto; }
+    footer { border-top: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, transparent, rgba(123,47,247,.09)); }
+    @media (hover: hover) {
+      .neon-card:hover { border-color: rgba(255,46,147,.45); box-shadow: 0 0 0 1px rgba(255,46,147,.22), 0 14px 36px rgba(123,47,247,.28); }
+    }
+    .mobile-cta { display: none; }
+    @media (max-width: 767px) {
+      .mobile-cta {
+        display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(11,14,23,.9);
+        backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,.08);
+      }
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .toast-container { bottom: calc(88px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -283,6 +311,7 @@
         <button type="button" data-nav="nosotros" class="nav-link">Nosotros</button>
         <button type="button" data-nav="menu" class="nav-link">Menú</button>
         <button type="button" data-nav="servicios" class="nav-link">Servicios</button>
+        <button type="button" data-nav="resenas" class="nav-link">Reseñas</button>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -308,6 +337,7 @@
       <button type="button" data-nav="nosotros" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Nosotros</button>
       <button type="button" data-nav="menu" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Menú</button>
       <button type="button" data-nav="servicios" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Servicios</button>
+      <button type="button" data-nav="resenas" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Reseñas</button>
       <button type="button" data-nav="reservar" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#00D2FF] hover:bg-white/5">Reservar ahora</button>
     </div>
   </header>
@@ -635,6 +665,66 @@
       </div>
     </section>
 
+        <!-- ==================== PÁGINA 4B: RESEÑAS ==================== -->
+    <section id="view-resenas" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <!-- Reseñas de clientes -->
+        <div class="mb-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#00D2FF]">Opiniones reales</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Reseñas de nuestros visitantes</h2>
+              <div class="flex items-center gap-2.5 mt-2">
+                <div id="reviewsAvgStars" class="flex items-center gap-0.5 text-amber-400"></div>
+                <span id="reviewsAvgScore" class="text-sm font-bold text-white">4.7</span>
+                <span id="reviewsCountLabel" class="text-xs text-[#9BA6BF]">(6 reseñas)</span>
+              </div>
+            </div>
+            <button type="button" id="toggleReviewFormBtn" class="btn-outline-cyan px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start sm:self-auto">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              Escribir una reseña
+            </button>
+          </div>
+
+          <!-- Formulario desplegable para agregar una reseña -->
+          <form id="reviewForm" class="hidden neon-card rounded-2xl p-5 sm:p-6 mb-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="revName">Tu nombre</label>
+                <input type="text" id="revName" required placeholder="Ej. Camila Mendoza" class="input-dark rounded-xl px-4 py-2.5 text-sm w-full" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5">Calificación</label>
+                <div id="ratingPicker" class="flex items-center gap-1.5 py-1.5">
+                  <button type="button" data-rate="1" class="rate-btn p-1 text-amber-400 transition hover:scale-110" aria-label="1 estrella"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                  <button type="button" data-rate="2" class="rate-btn p-1 text-amber-400 transition hover:scale-110" aria-label="2 estrellas"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                  <button type="button" data-rate="3" class="rate-btn p-1 text-amber-400 transition hover:scale-110" aria-label="3 estrellas"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                  <button type="button" data-rate="4" class="rate-btn p-1 text-amber-400 transition hover:scale-110" aria-label="4 estrellas"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                  <button type="button" data-rate="5" class="rate-btn p-1 text-amber-400 transition hover:scale-110" aria-label="5 estrellas"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#C6CFE4] mb-1.5" for="revComment">Tu comentario</label>
+              <textarea id="revComment" rows="2" required placeholder="Cuéntanos qué te pareció la música, los tragos o el ambiente..." class="input-dark rounded-xl px-4 py-2.5 text-sm w-full"></textarea>
+            </div>
+            <div class="flex items-center gap-3 justify-end">
+              <button type="button" id="cancelReviewBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white">Cancelar</button>
+              <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                Publicar reseña
+              </button>
+            </div>
+          </form>
+
+          <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 5: RESERVAR ==================== -->
+
     <!-- ==================== PÁGINA 5: RESERVAR ==================== -->
     <section id="view-reservar" class="page-view">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
@@ -781,6 +871,7 @@
           <button type="button" data-nav="inicio" class="hover:text-white transition">Inicio</button>
           <button type="button" data-nav="menu" class="hover:text-white transition">Menú</button>
           <button type="button" data-nav="servicios" class="hover:text-white transition">Servicios</button>
+          <button type="button" data-nav="resenas" class="hover:text-white transition">Reseñas</button>
         </div>
       </div>
     </div>
@@ -825,6 +916,10 @@
   <!-- Toasts -->
   <div id="toastContainer" class="toast-container"></div>
 
+  <nav class="mobile-cta" aria-label="Acciones rápidas">
+    <button type="button" data-nav="menu" class="btn-outline-cyan rounded-xl text-sm font-semibold">Ver carta</button>
+    <button type="button" data-nav="reservar" class="btn-primary rounded-xl text-sm font-bold">Reservar</button>
+  </nav>
   <script>
     const MENU_ITEMS = [
       // Tragos y cócteles (con tus 3 fotos reales + adicionales)
@@ -882,12 +977,12 @@
       {
         id: 'p5', category: 'piqueos', name: 'Salchipapa Especial', price: 24,
         desc: 'Papas doradas crocantes, salchicha frankfurter, chorizo y cremas de la casa.',
-        img: 'assets/img/63b4c286b2.jpg', badge: 'Infaltable'
+        img: 'assets/img/b38e8e8e24.jpg', badge: 'Infaltable'
       },
       {
         id: 'p6', category: 'compartir', name: 'Trío de Piqueos Lounge', price: 62,
         desc: 'Combina alitas, tequeños y nachos en una sola presentación lista para la mesa.',
-        img: 'assets/img/2632db28a7.jpg', badge: 'Combo'
+        img: 'assets/img/69d36243ef.jpg', badge: 'Combo'
       }
     ];
 
@@ -1162,12 +1257,158 @@
       if (window.lucide) lucide.createIcons();
     });
 
+    // Reseñas de clientes
+    const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const DEFAULT_REVIEWS = [
+      {
+        name: 'Andrea Vargas', rating: 5, tag: 'Cumpleaños', date: 'Hace 2 semanas',
+        comment: 'Celebramos mi cumpleaños en una sala VIP y fue un 10/10. El sonido excelente, los cócteles riquísimos y las alitas BBQ volaron en la mesa.'
+      },
+      {
+        name: 'Diego Paredes', rating: 5, tag: 'Grupo de amigos', date: 'Hace 3 semanas',
+        comment: 'Me encantó que nadie te juzgue si no afinas. Fuimos un sábado sin plan y terminamos cantando hasta la medianoche. La Laguna Azul está buenaza.'
+      },
+      {
+        name: 'Valeria Soto', rating: 4, tag: 'Fin de semana', date: 'Hace 1 mes',
+        comment: 'Muy buen ambiente, luces modernas y los tequeños con guacamole crocantes. Los viernes se llena rápido, así que conviene reservar antes.'
+      },
+      {
+        name: 'Carlos Mendoza', rating: 5, tag: 'After office', date: 'Hace 1 mes',
+        comment: 'Organizamos la integración de la oficina con paquete corporativo y la atención fue súper ordenada. Todo el equipo salió feliz.'
+      },
+      {
+        name: 'Lucía Ramírez', rating: 5, tag: 'Pareja', date: 'Hace 2 meses',
+        comment: 'Un lugar acogedor para relajarse y brindar. La Piña Colada y los nachos supremos son nuestra combinación fija cada vez que venimos.'
+      },
+      {
+        name: 'Renato Torres', rating: 4, tag: 'Barra libre', date: 'Hace 2 meses',
+        comment: 'La barra libre por horas vale totalmente la pena para grupos grandes. El catálogo de canciones tiene clásicos y éxitos actuales.'
+      }
+    ];
+
+    let reviews = [...DEFAULT_REVIEWS];
+    let selectedRating = 5;
+
+    try {
+      const savedRev = localStorage.getItem('vocalia_reviews');
+      if (savedRev) {
+        const parsed = JSON.parse(savedRev);
+        if (Array.isArray(parsed) && parsed.length) reviews = parsed;
+      }
+    } catch (e) {}
+
+    function saveReviews() {
+      try { localStorage.setItem('vocalia_reviews', JSON.stringify(reviews)); } catch (e) {}
+    }
+
+    function renderStars(count) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= count) {
+          html += '<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>';
+        } else {
+          html += '<i data-lucide="star" class="w-4 h-4 text-[#4B5570]"></i>';
+        }
+      }
+      return html;
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / Math.max(1, reviews.length);
+      document.getElementById('reviewsAvgScore').textContent = avg.toFixed(1);
+      document.getElementById('reviewsCountLabel').textContent = `(${reviews.length} reseña${reviews.length === 1 ? '' : 's'})`;
+      document.getElementById('reviewsAvgStars').innerHTML = renderStars(Math.round(avg));
+
+      const avatarGradients = [
+        'from-[#FF2E93] to-[#7B2FF7]',
+        'from-[#7B2FF7] to-[#00D2FF]',
+        'from-[#00D2FF] to-[#FF2E93]'
+      ];
+
+      grid.innerHTML = reviews.map((r, idx) => {
+        const initials = (r.name || 'V').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+        const grad = avatarGradients[idx % avatarGradients.length];
+        return `
+          <article class="neon-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-0.5">${renderStars(r.rating)}</div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 border border-white/10 text-[#C6CFE4]">${escHtml(r.tag || 'Visitante')}</span>
+              </div>
+              <p class="text-sm text-[#D5DCF0] leading-relaxed">“${escHtml(r.comment)}”</p>
+            </div>
+            <div class="flex items-center gap-3 mt-4 pt-3 border-t border-white/10">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br ${grad} flex items-center justify-center text-xs font-extrabold text-white shrink-0">
+                ${initials}
+              </div>
+              <div class="leading-tight">
+                <div class="text-sm font-bold text-white">${escHtml(r.name)}</div>
+                <div class="text-[11px] text-[#9BA6BF]">${escHtml(r.date || 'Reciente')}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateRatingPicker() {
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const val = Number(btn.dataset.rate);
+        const icon = btn.querySelector('svg, i');
+        if (!icon) return;
+        if (val <= selectedRating) {
+          icon.classList.add('fill-amber-400', 'text-amber-400');
+          icon.classList.remove('text-[#4B5570]');
+        } else {
+          icon.classList.remove('fill-amber-400', 'text-amber-400');
+          icon.classList.add('text-[#4B5570]');
+        }
+      });
+    }
+
+    document.getElementById('toggleReviewFormBtn').addEventListener('click', () => {
+      document.getElementById('reviewForm').classList.toggle('hidden');
+      if (window.lucide) lucide.createIcons();
+      updateRatingPicker();
+    });
+
+    document.getElementById('cancelReviewBtn').addEventListener('click', () => {
+      document.getElementById('reviewForm').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.dataset.rate);
+        updateRatingPicker();
+      });
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const comment = document.getElementById('revComment').value.trim();
+      if (!name || !comment) return;
+      reviews.unshift({ name, rating: selectedRating, tag: 'Nueva reseña', date: 'Justo ahora', comment });
+      saveReviews();
+      renderReviews();
+      e.target.reset();
+      selectedRating = 5;
+      updateRatingPicker();
+      e.target.classList.add('hidden');
+      showToast('¡Gracias por compartir tu reseña!', 'star');
+    });
+
+
     // Inicialización
     attachLightboxListeners();
     renderMenu();
+    renderReviews();
     updateOrderUI();
     const initialHash = (window.location.hash || '').replace('#', '');
-    if (['inicio', 'nosotros', 'menu', 'servicios', 'reservar'].includes(initialHash)) {
+    if (['inicio', 'nosotros', 'menu', 'servicios', 'resenas', 'reservar'].includes(initialHash)) {
       navigateTo(initialHash);
     }
     if (window.lucide) lucide.createIcons();
